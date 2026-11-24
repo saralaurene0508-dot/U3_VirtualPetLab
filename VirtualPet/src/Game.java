@@ -22,6 +22,7 @@ public class Game {
     public int getWeightDecr() {
         return weightDecr;
     }
+
     public boolean isWinner(){
         int num = (int)(Math.random()*100)+1;
         if(num > 50){

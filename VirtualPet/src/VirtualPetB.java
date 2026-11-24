@@ -25,7 +25,17 @@ public class VirtualPetB {
     public void feed(Food food) {
         int energy = food.getEnergyIncrease();
         int happiness = food.getHappinessIncrease();
-        int weight = food.getWeightGain();
+        int weightAdded = food.getWeightGain();
+        if(10>energyLevel && energyLevel>0){
+            energyLevel += energy;
+        }
+        if(10>happinessLevel && happinessLevel >0){
+            happinessLevel += happiness;
+        }
+        if(5<weight){
+            weight += weightAdded;
+        }
+
     }
 
     public int getEnergyLevel() {
@@ -36,26 +46,23 @@ public class VirtualPetB {
         return happinessLevel;
     }
 
-    public void play() {
-        if (10 >= happinessLevel && happinessLevel >= 0) {
-            happinessLevel++;
+    public boolean play(Game game) {
+        int weight1 = game.getWeightDecr();
+        boolean won = game.isWinner();
+        int happy = game.getHappinessIncr();
+        if(5<weight){
+            weight -= weight1;
         }
-        if (weight > 5) {
-            weight--;
+        if (won) {
+            if(10> happinessLevel && happinessLevel >0) {
+                happinessLevel += happy;
+            }
         }
-    }
-
-    public void updateStatus() {
-        if (10 >= happinessLevel && happinessLevel > 0) {
-            happinessLevel--;
+        else{
+            if(10>happinessLevel && happinessLevel>0) {
+                happinessLevel -= happy;
+            }
         }
-        if (energyLevel > 5) {
-            energyLevel--;
-        }
-        months++;
-        if (months%12==0) {
-            years++;
-            months -= 12;
-        }
+        return won;
     }
 }
