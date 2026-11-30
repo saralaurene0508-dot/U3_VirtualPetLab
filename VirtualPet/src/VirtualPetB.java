@@ -32,10 +32,9 @@ public class VirtualPetB {
         if(10>happinessLevel && happinessLevel >0){
             happinessLevel += happiness;
         }
-        if(5<weight){
+        if(5<=weight){
             weight += weightAdded;
         }
-
     }
 
     public int getEnergyLevel() {
@@ -64,5 +63,18 @@ public class VirtualPetB {
             }
         }
         return won;
+    }
+    public void updateStatus() {
+        if (10 >= happinessLevel && happinessLevel > 0) {
+            happinessLevel--;
+        }
+        if (energyLevel > 5) {
+            energyLevel--;
+        }
+        months++;
+        if (months%12==0) {
+            years++;
+            months -= 12;
+        }
     }
 }
