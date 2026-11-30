@@ -26,10 +26,10 @@ public class VirtualPetB {
         int energy = food.getEnergyIncrease();
         int happiness = food.getHappinessIncrease();
         int weightAdded = food.getWeightGain();
-        if(10>energyLevel && energyLevel>0){
+        if((10>=energyLevel+energy) && energyLevel>=0){
             energyLevel += energy;
         }
-        if(10>happinessLevel && happinessLevel >0){
+        if((10>=happinessLevel+happiness) && (happinessLevel+happiness >=0)){
             happinessLevel += happiness;
         }
         if(5<=weight){
@@ -53,12 +53,12 @@ public class VirtualPetB {
             weight -= weight1;
         }
         if (won) {
-            if(10> happinessLevel && happinessLevel >0) {
+            if((10>= happinessLevel+happy) && happinessLevel >=0) {
                 happinessLevel += happy;
             }
         }
         else{
-            if(10>happinessLevel && happinessLevel>0) {
+            if(10>=happinessLevel && (happinessLevel-happy>0)) {
                 happinessLevel -= happy;
             }
         }

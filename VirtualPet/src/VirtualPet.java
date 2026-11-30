@@ -23,7 +23,7 @@ public class VirtualPet {
     }
 
     public void feed() {
-        if (10 >= energyLevel && energyLevel >= 0) {
+        if (10 > energyLevel && energyLevel >= 0) {
             weight++;
             energyLevel++;
         }
@@ -41,7 +41,7 @@ public class VirtualPet {
     }
 
     public void play() {
-        if (10 >= happinessLevel && happinessLevel >= 0) {
+        if (10 > happinessLevel && happinessLevel >= 0) {
             happinessLevel++;
         }
         if (weight > 5) {
